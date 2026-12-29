@@ -1,4 +1,4 @@
-# Weekly meal planner
+# Mum's meals
 
 A phone-friendly weekly meal planner for losing weight steadily: no-cook breakfasts, food to take to work, lunches on days off, filling dinners, lighter sauces, and a Morrisons shopping list worked out in whole packs.
 

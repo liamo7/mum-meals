@@ -339,7 +339,7 @@ const A = {
   docarry() { close(); change('Leftovers saved for next week', () => { const R = P.shopping(S.plan.days, have()); for (const i of R.items) { if (S.plenty[i.k]) continue; if (P.ing(i.k).keeps !== 'fresh' && i.left > 1) S.pantry[i.k] = r0(i.left); else delete S.pantry[i.k]; } for (const k in S.pantry) if (P.ing(k)?.keeps === 'fresh') delete S.pantry[k]; S.ticks = {}; }); },
   async copylist() { const R = P.shopping(S.plan.days, have()), by = {}; for (const i of R.items) if (i.packs) (by[P.ing(i.k).cat] ||= []).push(i); const t = CATS.filter(c => by[c]).map(c => c + '\n' + by[c].flatMap(i => i.buy.map(x => `${x.n} x ${x.product}  ${x.url || ''}`)).join('\n')).join('\n\n') + `\n\nEstimated total ${gbp(R.cost)}`; try { await navigator.clipboard.writeText(t); toast('Shopping list copied'); } catch { sheet('Copy the list', () => `<textarea rows="16" readonly>${esc(t)}</textarea>`); } },
   dellog: b => change('Entry deleted', () => S.log = S.log.filter(x => x.date !== b.v)),
-  export() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `meal-planner-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Backup saved to your downloads'); },
+  export() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' })); a.download = `mums-meals-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast('Backup saved to your downloads'); },
   import: () => $('#file').click(),
 };
 document.addEventListener('click', e => {

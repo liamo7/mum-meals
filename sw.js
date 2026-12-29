@@ -1,5 +1,5 @@
 // Network first, saved copy when offline, so updates show up straight away.
-const C = 'weekly-meals-v1', FILES = ['./', 'index.html', 'style.css', 'data.js', 'core.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon.png'];
+const C = 'mum-meals-v2', FILES = ['./', 'index.html', 'style.css', 'data.js', 'core.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
